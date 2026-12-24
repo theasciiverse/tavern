@@ -65,7 +65,7 @@ static void event_handler(Tavern *b, Town *t, Kingdom *k, World *w,
     ui_state->mode = mode;
     *resolved = 0;
     while (!*resolved) {
-        draw_ui(b, w->day, 0, actions_per_day, t, k, w, ui_state,
+        draw_ui(b, w->day, actions_per_day, actions_per_day, t, k, w, ui_state,
                 &ui_state->war);
         ch = read_key();
         napms(16);
