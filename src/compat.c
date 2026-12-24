@@ -43,50 +43,6 @@ int tavern_snprintf(char *dst, size_t size, const char *fmt, ...)
 #ifdef _WIN32
 #include <windows.h>
 
-/* getcurrentconsolefontex/setcurrentconsolefontex were added in vista and
-   don't exist in xp's kernel32.dll. dynamically resolve to keep xp working. */
-typedef BOOL(WINAPI *GetCurrentConsoleFontEx_t)(HANDLE, BOOL,
-                                                PCONSOLE_FONT_INFOEX);
-typedef BOOL(WINAPI *SetCurrentConsoleFontEx_t)(HANDLE, BOOL,
-                                                PCONSOLE_FONT_INFOEX);
-
-static void windows_shrink_console_font(void)
-{
-    HMODULE k32 = GetModuleHandleA("kernel32.dll");
-    GetCurrentConsoleFontEx_t pGetCurrentConsoleFontEx;
-    SetCurrentConsoleFontEx_t pSetCurrentConsoleFontEx;
-    HANDLE con;
-    CONSOLE_FONT_INFOEX font;
-
-    if (!k32)
-        return;
-
-    pGetCurrentConsoleFontEx = (GetCurrentConsoleFontEx_t)GetProcAddress(
-        k32, "GetCurrentConsoleFontEx");
-    pSetCurrentConsoleFontEx = (SetCurrentConsoleFontEx_t)GetProcAddress(
-        k32, "SetCurrentConsoleFontEx");
-    if (!pGetCurrentConsoleFontEx || !pSetCurrentConsoleFontEx)
-        return;
-
-    con = CreateFileA("CONOUT$", GENERIC_READ | GENERIC_WRITE,
-                      FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING,
-                      0, NULL);
-    if (con == INVALID_HANDLE_VALUE)
-        return;
-
-    memset(&font, 0, sizeof(font));
-    font.cbSize = sizeof(font);
-    if (pGetCurrentConsoleFontEx(con, FALSE, &font)) {
-        if (font.dwFontSize.X > 8)
-            font.dwFontSize.X = 8;
-        if (font.dwFontSize.Y > 12)
-            font.dwFontSize.Y = 12;
-        pSetCurrentConsoleFontEx(con, FALSE, &font);
-    }
-
-    CloseHandle(con);
-}
-
 /* keep screen buffer sized to largest console window size to avoid conhost
  * glitches */
 static void windows_grow_console_buffer(void)
@@ -170,7 +126,6 @@ static void windows_disable_quick_edit(void)
 void compat_console_init(void)
 {
 #ifdef _WIN32
-    windows_shrink_console_font();
     windows_grow_console_buffer();
     windows_disable_quick_edit();
 #endif
