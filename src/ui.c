@@ -54,13 +54,20 @@ char string_array[STRING_ARRAY_MAX][STRING_ARRAY_LEN];
 int string_array_count = 0;
 
 /*
- * Rows 0-10 are needed by the left/right status and action panels
+ * Rows 0-13 are needed by the left/right status and action panels
  * (each panel is laid out as two inner columns to stay compact).
  * On short terminals a fixed LOG_HEIGHT would push the log over
  * that content, so shrink the log (down to a small floor) instead.
  */
-#define PANEL_CONTENT_ROWS 11
+#define PANEL_CONTENT_ROWS 14
 #define LOG_MIN_HEIGHT 4
+
+/*
+ * What the action panel needs: a margin of 2, "S - View/switch suppliers",
+ * a space and "X - Expand tavern ($2000.00)".
+ */
+#define ACTION_COL1_WIDTH 28
+#define ACTION_PANEL_WIDTH (ACTION_COL1_WIDTH + 28)
 
 static int get_log_height(int max_y)
 {
@@ -243,11 +250,14 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
     dur_h = tavern_action_duration_hours(actions_per_day);
 
     left_width = max_x / 2 - 1;
+    if (max_x - left_width - 1 < ACTION_PANEL_WIDTH &&
+        max_x - ACTION_PANEL_WIDTH - 1 > 0)
+        left_width = max_x - ACTION_PANEL_WIDTH - 1;
     right_start = left_width + 1;
 
     /* --- LEFT PANEL: Status --- */
     /* Two inner columns keep this panel compact as more stats get added. */
-    left_col2_x = left_width / 2 + 1;
+    left_col2_x = left_width / 2 + 2;
     left_panel_y = 0; /* increment this everytime there's a new ROW (each row
                          holds 2 stats) */
 
@@ -351,6 +361,8 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
     /* Same two-inner-column treatment as the left panel. */
     right_width = max_x - right_start;
     right_col2_x = right_start + right_width / 2;
+    if (right_col2_x < right_start + ACTION_COL1_WIDTH)
+        right_col2_x = right_start + ACTION_COL1_WIDTH;
 
     attron(A_BOLD);
     mvprintw(0, right_start + 2,
@@ -610,18 +622,30 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
             for (drink_idx = 0;
                  drink_idx < DRINK_COUNT && off < (int)sizeof(line);
                  drink_idx++) {
-                off += tavern_snprintf(line + off, sizeof(line) - off,
-                                       "  %s $%.2f (stock %d)",
-                                       DRINK_NAMES[drink_idx],
-                                       merchant_quote_price(m, b, drink_idx),
-                                       merchant_available_stock(m, drink_idx));
+                char quote[48];
+                int len = tavern_snprintf(
+                    quote, sizeof(quote), "  %s $%.2f (stock %d)",
+                    DRINK_NAMES[drink_idx],
+                    merchant_quote_price(m, b, drink_idx),
+                    merchant_available_stock(m, drink_idx));
+                /* what does not fit in the box goes on a line of its own */
+                if (off + len > max_x - 6) {
+                    PUSH_STR(string_array, string_array_count, line);
+                    off = tavern_snprintf(line, sizeof(line), "    ");
+                }
+                off += tavern_snprintf(line + off, sizeof(line) - off, "%s",
+                                       quote);
+            }
+            if (off + 12 > max_x - 6) {
+                PUSH_STR(string_array, string_array_count, line);
+                off = tavern_snprintf(line, sizeof(line), "    ");
             }
             if (off < (int)sizeof(line))
                 tavern_snprintf(line + off, sizeof(line) - off, "  favor %.2f",
                                 m->tavern_favor[b->id]);
             PUSH_STR(string_array, string_array_count, line);
         }
-        draw_centered_box(max_x - 2, 8 + t->merchant_count, max_x, max_y,
+        draw_centered_box(max_x - 2, 5 + string_array_count, max_x, max_y,
                           "SUPPLIERS  (* = current)");
     }
 
