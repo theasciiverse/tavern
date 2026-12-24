@@ -1,6 +1,6 @@
 # Installs a release through av and starts it on the six machines hub's smoke
 # test uses, before the title is in the public catalog. Afterwards hub's own
-# smoke workflow does this. By hand: -f tag=v0.21.3-av.1
+# smoke workflow does this. By hand: -f tag=v0.21.3-av.2
 
 name: asciiverse-smoke
 

@@ -126,7 +126,6 @@ jobs:
 
   release:
     needs: [linux, macos, windows]
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4

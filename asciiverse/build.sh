@@ -6,6 +6,9 @@
 #   Windows: sh asciiverse/build.sh x86_64-w64-mingw32    (or aarch64-, from
 #            Linux: MinGW-w64 or llvm-mingw, with the vendored PDCurses)
 set -eu
+if [ -f /etc/alpine-release ]; then
+  apk add --no-cache build-base ncurses-dev ncurses-static >/dev/null
+fi
 make clean >/dev/null
 if [ $# -gt 0 ]; then
   make clean-windows >/dev/null
@@ -15,8 +18,7 @@ if [ $# -gt 0 ]; then
   exit
 fi
 if [ -f /etc/alpine-release ]; then
-  apk add --no-cache build-base ncurses-dev ncurses-static >/dev/null
-  make release LIBS="-static -lm -lncurses"
+  make release LIBS="-static -lncursesw -lm"
 else
   make release
 fi
