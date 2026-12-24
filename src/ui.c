@@ -456,7 +456,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
 
         tavern_snprintf(title, sizeof(title), "!! A %s BRAWL HAS BEGUN !!",
                         race_str);
-        draw_centered_box(56, 11, max_x, max_y, title);
+        draw_centered_box(68, 11, max_x, max_y, title);
     }
     /* --- VOMIT EVENT OVERLAY --- */
     if (ui_state->mode == UI_MODE_VOMIT) {
@@ -479,7 +479,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
 
         tavern_snprintf(title, sizeof(title), "!! A %s PUKED EVERYWHERE !!",
                         race_str);
-        draw_centered_box(56, 12, max_x, max_y, title);
+        draw_centered_box(68, 12, max_x, max_y, title);
     }
     /* --- STEAL EVENT OVERLAY --- */
     if (ui_state->mode == UI_MODE_STEAL) {
@@ -502,7 +502,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
 
         tavern_snprintf(title, sizeof(title),
                         "!! A %s IS TRYING TO STEAL BOOZE !!", race_str);
-        draw_centered_box(56, 12, max_x, max_y, title);
+        draw_centered_box(68, 12, max_x, max_y, title);
     }
     /* --- CAT TROUBLE EVENT OVERLAY --- */
     if (ui_state->mode == UI_MODE_CAT_TROUBLE) {
@@ -518,7 +518,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
         PUSH_STR(string_array, string_array_count,
                  "3 - Ignore it                       (rep -0.20, risky)");
 
-        draw_centered_box(56, 11, max_x, max_y, "!! A DRUNK CAT IS LOOSE !!");
+        draw_centered_box(68, 11, max_x, max_y, "!! A DRUNK CAT IS LOOSE !!");
     }
     /* --- WAR SOLDIERS EVENT OVERLAY --- */
     if (ui_state->mode == UI_MODE_WAR_SOLDIERS) {
@@ -538,7 +538,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
         PUSH_STR(string_array, string_array_count,
                  "3 - Refuse them            (rep -0.30, risky)");
 
-        draw_centered_box(64, 11, max_x, max_y, "!! SOLDIERS DEMAND DRINKS !!");
+        draw_centered_box(68, 11, max_x, max_y, "!! SOLDIERS DEMAND DRINKS !!");
     }
     /* --- WAR REFUGEES EVENT OVERLAY --- */
     if (ui_state->mode == UI_MODE_WAR_REFUGEES) {
@@ -558,7 +558,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
         PUSH_STR(string_array, string_array_count,
                  "3 - Turn them away (rep -0.40)");
 
-        draw_centered_box(64, 11, max_x, max_y, "!! WAR REFUGEES ARRIVE !!");
+        draw_centered_box(68, 11, max_x, max_y, "!! WAR REFUGEES ARRIVE !!");
     }
     /* --- WAR EVENT OVERLAY --- */
     if (ui_state->mode == UI_MODE_WAR && war->our_kingdom_attack == 1) {
@@ -581,7 +581,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
         tavern_snprintf(title, sizeof(title),
                         "!! %s WAR STARTED BY YOUR KINGDOM !!",
                         race_name(war->instigator_race));
-        draw_centered_box(64, 12, max_x, max_y, title);
+        draw_centered_box(68, 12, max_x, max_y, title);
     } else if (ui_state->mode == UI_MODE_WAR && war->our_kingdom_attack == 0) {
         char title[96];
         char msg[128];
@@ -602,7 +602,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
         tavern_snprintf(title, sizeof(title),
                         "!! %s FORCES ATTACK YOUR KINGDOM !!",
                         race_name(war->instigator_race));
-        draw_centered_box(64, 12, max_x, max_y, title);
+        draw_centered_box(68, 12, max_x, max_y, title);
     }
 
     /* --- SUPPLIER SCREEN --- */
@@ -763,7 +763,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
                             total_wages);
             PUSH_STR(string_array, string_array_count, line);
         }
-        draw_centered_box(64, string_array_count + 4, max_x, max_y,
+        draw_centered_box(68, string_array_count + 4, max_x, max_y,
                           "TAVERN OVERVIEW");
     }
 
@@ -785,7 +785,7 @@ void draw_ui(Tavern *b, int day, int action_num, int actions_per_day, Town *t,
         tavern_snprintf(title, sizeof(title),
                         "!! %s TROOPS APPROACH YOUR TAVERN !!",
                         race_name(k->war_instigator_race));
-        draw_centered_box(64, 12, max_x, max_y, title);
+        draw_centered_box(68, 12, max_x, max_y, title);
     }
 
     refresh();
