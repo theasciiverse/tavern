@@ -34,4 +34,9 @@ typedef struct MessageLog {
 
 void log_message(MessageLog *log, const char *msg, LogSeverity s);
 
+/* Session log: off unless LOG_LEVEL is info or debug, then to stderr.
+ * Every line of the message log is mirrored there; debug adds the keys. */
+void session_log(const char *kind, const char *text);
+void session_log_key(int ch);
+
 #endif

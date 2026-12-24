@@ -39,19 +39,35 @@ static void init_terminal(void)
     curs_set(0);
 }
 
+/* the next key, or ERR, noted in the session log as it arrives */
+static int read_key(void)
+{
+    int ch = getch();
+
+    if (ch != ERR)
+        session_log_key(ch);
+    return ch;
+}
+
 static void event_handler(Tavern *b, Town *t, Kingdom *k, World *w,
                           UiState *ui_state, int actions_per_day, UiMode mode,
                           int *resolved)
 {
     int ch;
 
+    {
+        char note[32];
+        tavern_snprintf(note, sizeof(note), "event %d, mode %d",
+                        (int)w->pending_event, (int)mode);
+        session_log("state", note);
+    }
     w->pending_event = EVENT_NONE;
     ui_state->mode = mode;
     *resolved = 0;
     while (!*resolved) {
         draw_ui(b, w->day, 0, actions_per_day, t, k, w, ui_state,
                 &ui_state->war);
-        ch = getch();
+        ch = read_key();
         napms(16);
         compat_handle_resize(ch);
         if (ch != KEY_RESIZE && ch != ERR)
@@ -147,7 +163,7 @@ static int run_player_action(Tavern *b, Town *t, Kingdom *k, World *w,
         draw_ui(b, w->day, action_num, actions_per_day, t, k, w, ui_state,
                 &ui_state->war);
 
-        ch = getch();
+        ch = read_key();
         napms(16);
         compat_handle_resize(ch);
 
