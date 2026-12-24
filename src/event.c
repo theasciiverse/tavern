@@ -281,7 +281,7 @@ int handle_steal(int ch, Tavern *b, World *w, enum Race race)
         b->rumor -= 0.15f;
         tavern_snprintf(
             buf, sizeof(buf),
-            "You called the guards on the %s thief. People think you're a pussy",
+            "You called the guards on the %s thief. People think you're a coward",
             race_str);
         log_message(&w->log, buf, LOG_INFO);
         return 1;
