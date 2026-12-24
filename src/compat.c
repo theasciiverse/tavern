@@ -191,42 +191,103 @@ void compat_handle_resize(int ch)
 #include <sys/stat.h>
 #endif
 
+#if !defined(__MSDOS__)
+#define PATH_SIZE 400
+
+static void make_dir(const char *path)
+{
+#ifdef _WIN32
+    CreateDirectoryA(path, NULL);
+#else
+    mkdir(path, 0755);
+#endif
+}
+
+/* make every missing folder of path */
+static void make_dirs(const char *path)
+{
+    char part[PATH_SIZE];
+    size_t i;
+
+    for (i = 0; path[i] != '\0' && i < sizeof(part) - 1; i++) {
+        if (i > 0 && (path[i] == '/' || path[i] == '\\')) {
+            part[i] = '\0';
+            make_dir(part);
+        }
+        part[i] = path[i];
+    }
+    part[i] = '\0';
+    make_dir(part);
+}
+
+/* base from the environment, or NULL when unset or too long to use */
+static const char *env_path(const char *name)
+{
+    const char *value = getenv(name);
+
+    if (!value || !*value || strlen(value) > PATH_SIZE - 64)
+        return NULL;
+    return value;
+}
+
+/* A save from before the state folder, moved across when there is none yet. */
+static void adopt_old_save(const char *old_path, const char *new_path)
+{
+    FILE *f = fopen(new_path, "r");
+
+    if (f)
+        fclose(f);
+    else
+        rename(old_path, new_path);
+}
+#endif
+
+/* The save lives in $XDG_STATE_HOME/tavern where that is set, else in
+ * %LOCALAPPDATA%\tavern on Windows and ~/.local/state/tavern elsewhere. */
 void compat_get_save_path(char *dest, size_t size)
 {
 #if defined(__MSDOS__)
-    const char *filename = "TAVERN.SAV";
+    /* DOS saves in the current directory */
+    tavern_snprintf(dest, size, "%s", "TAVERN.SAV");
 #else
     const char *filename = "tavernsavefile.txt";
-#endif
     const char *env;
-    char dir_path[512];
+    char dir_path[PATH_SIZE];
+    char old_path[PATH_SIZE + 32];
 
-#if defined(_WIN32)
-    env = getenv("APPDATA");
-    if (env) {
-        tavern_snprintf(dir_path, sizeof(dir_path), "%s\\Tavern", env);
-        CreateDirectoryA(dir_path, NULL);
-        tavern_snprintf(dest, size, "%s\\%s", dir_path, filename);
-        return;
-    }
-#elif defined(__MSDOS__)
-    /* DOS saves in the current directory */
+    if ((env = env_path("XDG_STATE_HOME")) != NULL) {
+        tavern_snprintf(dir_path, sizeof(dir_path), "%s/tavern", env);
+#ifdef _WIN32
+    } else if ((env = env_path("LOCALAPPDATA")) != NULL) {
+        tavern_snprintf(dir_path, sizeof(dir_path), "%s\\tavern", env);
 #else
-    env = getenv("XDG_CONFIG_HOME");
-    if (env) {
-        tavern_snprintf(dir_path, sizeof(dir_path), "%s/Tavern", env);
-        mkdir(dir_path, 0755);
-        tavern_snprintf(dest, size, "%s/%s", dir_path, filename);
+    } else if ((env = env_path("HOME")) != NULL) {
+        tavern_snprintf(dir_path, sizeof(dir_path), "%s/.local/state/tavern",
+                        env);
+#endif
+    } else {
+        tavern_snprintf(dest, size, "%s", filename);
         return;
     }
-    env = getenv("HOME");
-    if (env) {
-        tavern_snprintf(dir_path, sizeof(dir_path), "%s/.config/Tavern", env);
-        mkdir(dir_path, 0755);
-        tavern_snprintf(dest, size, "%s/%s", dir_path, filename);
-        return;
+    make_dirs(dir_path);
+    tavern_snprintf(dest, size, "%s/%s", dir_path, filename);
+
+#ifdef _WIN32
+    if ((env = env_path("APPDATA")) != NULL) {
+        tavern_snprintf(old_path, sizeof(old_path), "%s\\Tavern\\%s", env,
+                        filename);
+        adopt_old_save(old_path, dest);
+    }
+#else
+    if ((env = env_path("XDG_CONFIG_HOME")) != NULL) {
+        tavern_snprintf(old_path, sizeof(old_path), "%s/Tavern/%s", env,
+                        filename);
+        adopt_old_save(old_path, dest);
+    } else if ((env = env_path("HOME")) != NULL) {
+        tavern_snprintf(old_path, sizeof(old_path), "%s/.config/Tavern/%s",
+                        env, filename);
+        adopt_old_save(old_path, dest);
     }
 #endif
-
-    tavern_snprintf(dest, size, "%s", filename);
+#endif
 }
