@@ -151,7 +151,9 @@ void init_colors(void)
 #endif /* TAVERN_DEFAULT_COLORS */
     init_pair(COLOR_MONEY, COLOR_GREEN, -1);
     init_pair(COLOR_WARNING, COLOR_RED, -1);
-    init_pair(COLOR_YELLOW, COLOR_YELLOW, -1);
+    /* red and green, as this file reuses the name COLOR_YELLOW for the pair and
+       PDCurses numbers its colors differently */
+    init_pair(COLOR_YELLOW, COLOR_RED | COLOR_GREEN, -1);
     init_pair(COLOR_NORMAL, COLOR_WHITE, -1);
     init_pair(COLOR_IMPORTANT, COLOR_BLUE, -1);
 }
