@@ -2,6 +2,7 @@
 # tavern-<target>.tar.gz (Linux, macOS) or .zip (Windows), plus a SHA256SUMS
 # file, attached to a GitHub release (hub/catalog/SCHEMA.md,
 # release.source = "github").
+# The version in the tag is GAME_VERSION in include/version.h.
 #
 # Tags look like v0.21.3-av.1: upstream's version, then our packaging
 # release. Linux builds are fully static (Alpine); macOS builds run on a
