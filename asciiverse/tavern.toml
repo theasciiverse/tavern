@@ -1,0 +1,47 @@
+schema_version = 1
+id = "tavern"
+kind = "game"
+title = "Tavern"
+description = "Run a medieval tavern: buy ale, mind the rent, pick fruit for the wine, break up the brawls and keep the cats off the drink, while kingdoms go to war outside."
+year = 2026
+license = "GPL-3.0-only"
+repo = "theasciiverse/tavern"
+funding = "https://buymeacoffee.com/terra2o"
+provenance = "terra2o, a college student, began Tavern in April 2026 and works on it between classes and exams, in C89 so that it also runs on very old machines, MS-DOS among them."
+changes = "PATCHES.md"
+topics = ["management", "simulation", "tavern", "medieval", "economy", "business", "cats", "turn-based", "ncurses", "c"]
+genre = "simulation"
+new = true
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# upstream's v0.21.3 tag (2026-12-20); PATCHES.md in theasciiverse/tavern
+[upstream]
+name = "terra2o"
+url = "https://terra2o.itch.io/tavern"
+git = "https://github.com/terra2o/Tavern"
+
+# the save in $XDG_STATE_HOME/tavern; LOG_LEVEL=debug logs to stderr
+[exec]
+game = "tavern"
+args = []
+
+[min_terminal]
+cols = 100
+rows = 24
+
+[requires]
+utf8 = false
+color = "basic"
+mouse = false
+
+# 100x30, asciiverse/record-preview.sh: the first days of a new tavern, run by
+# asciiverse/drive.py
+[media]
+cast = "asciiverse/tavern.cast"
+thumbnail_at = 5.0
+
+[release]
+source = "github"
