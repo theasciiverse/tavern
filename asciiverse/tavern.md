@@ -1,10 +1,8 @@
-**THE ALE IS WARM, THE RENT IS DUE, AND A DRUNK CAT IS KNOCKING THE MUGS OFF THE TABLES.**
+**THE ALE IS WARM, THE RENT IS DUE, AND A DRUNK CAT IS KNOCKING THE MUGS OFF THE TABLES. WELCOME TO THE TRADE!**
 
-You have seven hundred coins, ten mugs of ale, four glasses of wine and a tavern in a town that's getting thirsty. There's another tavern down the road, and the townsfolk will go wherever the path is clean, the beer is good and the innkeeper is easy on the eye. Every day you get a couple of things done before the doors open: order ale, scrub the floor, talk to people, put up a notice, or look after your skin, because in this town a handsome host is good for business.
+You've got seven hundred coins, ten mugs of ale, four glasses of wine, and a town that's getting thirsty. There's a rival down the road, too, and people will go wherever the path is clean, the beer is good and the innkeeper is easy on the eye. That's right: **your looks affect your reputation**. Between ordering ale and scrubbing the floor, spare a moment for your skin.
 
-Then the evening comes, and with it everybody. An orc starts a brawl. Somebody is sick on the floor. A thief has a hand on the barrel, and you can punch him, call the guard, or look the other way, each with its price in coin and in what people say about you tomorrow. The town has a memory. Each citizen has a purse, a thirst, a temper, a favorite tavern and an opinion of yours.
-
-And above it all there are kings. Kingdoms go to war, and one night a squad of soldiers marches in demanding free drinks, or refugees stand at the door with nowhere else to go. Whose side are you on, innkeeper?
+Then evening comes, and in walks everybody. An orc starts a brawl. Somebody is sick on the floor. A thief has a hand on the barrel, and you can punch him, call the guard or look the other way, and tomorrow the whole town will have an opinion about it. Outside, kingdoms go to war, and one night a squad of soldiers marches in and demands free drinks. Whose side are you on, innkeeper?
 
 - **Ale and wine** to buy and price, from merchants who run short, raise their prices and remember a good customer
 - **An orchard** where you run about picking apples and grapes as they appear, to press your own wine
@@ -13,7 +11,7 @@ And above it all there are kings. Kingdoms go to war, and one night a squad of s
 - **Inflation**, rent, dirty paths that customers slip on, and wars that end when they please
 - **Cats.** They have kittens. They drink. Put a bowl of water outside
 
-A tip from behind the bar: the merchant sells you ale at five coins a mug, and five is what you're charging. Press **W** before you open.
+A tip from behind the bar: the merchant sells you ale at five coins a mug, and five is what you're charging. Press **W** before you open!
 
 ## Controls
 
@@ -30,7 +28,7 @@ Your tavern is saved at the end of every day.
 
 ## History
 
-terra2o, a college student, made the first commit on April 8, 2026, and has kept building in free hours between classes and exams: first the ale, the rent and the rumors, then employees, wars, wine, the orchard, religions and, inevitably, the cats. It is written in plain C from 1989, on purpose, so that it runs on nearly anything with a keyboard, MS-DOS included. The plan for what comes next, in the author's words: "much more stuff that could happen in an actual medieval tavern".
+terra2o is a college student who has been building Tavern since April 2026, in whatever hours the exams leave over. First came the ale, the rent and the rumors. Then employees, wars, wine, an orchard, religions and, inevitably, cats. It's written in a style of C from 1989, on purpose, so that it runs on nearly anything with a keyboard, even MS-DOS. What's next? "Much more stuff that could happen in an actual medieval tavern," says the to-do list, and we can't wait.
 
 ## Credits
 
